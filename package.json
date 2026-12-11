@@ -1,0 +1,12 @@
+{
+  "name": "sports-club-manager",
+  "version": "1.0.0",
+  "description": "Sports club management: athletes, fees, subscriptions, attendance, coaches, analytics",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --no-warnings server/index.js",
+    "seed": "node --no-warnings server/seed.js",
+    "test": "node --no-warnings server/test.js"
+  }
+}

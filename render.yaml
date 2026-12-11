@@ -1,0 +1,27 @@
+# Render Blueprint: New > Blueprint > pick your GitHub repo.
+# A persistent disk needs a paid instance type. On the free plan the database is erased on every restart.
+services:
+  - type: web
+    name: club-manager
+    runtime: node
+    plan: starter
+    buildCommand: "echo no build step"
+    startCommand: npm start
+    healthCheckPath: /api/config
+    disk:
+      name: club-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: DATA_DIR
+        value: /var/data
+      - key: APP_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false        # you type this in the Render dashboard
+      - key: CLUB_NAME
+        value: Champion Sports Club Rewari
+      - key: CLUB_ADDRESS
+        sync: false
